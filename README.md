@@ -20,9 +20,13 @@ A match score is not an eligibility decision. Partner capability is not a capaci
 ## Public contents
 
 - [Architecture overview](docs/ARCHITECTURE.md)
+- [Neutral integration guide](docs/INTEGRATION.md)
+- [Versioned public schemas](schemas/v1/)
 - [Public opportunity lifecycle example](examples/opportunity-lifecycle.json)
+- [Public demand exchange example](examples/integration-demand-share.json)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Public-layer license](LICENSE)
+- [License boundary](docs/LICENSE-BOUNDARY.md)
 
 ## What is deliberately excluded
 
@@ -30,4 +34,4 @@ This repository does not contain production credentials, customer data, private 
 
 ## Status
 
-The public layer is an evolving technical showcase and interoperability reference. It is not a deployable copy of the OpenGrantAtlas production platform.
+The public layer is an evolving technical showcase and interoperability reference. It is not a deployable copy of the OpenGrantAtlas production platform. Public schemas use explicit version identifiers such as `demand-v1` and `opportunity-v1`; incompatible changes will use a new version rather than silently changing an existing contract.

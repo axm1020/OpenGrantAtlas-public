@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "demand-v1",
+  "sender": {
+    "organizationRef": "org_public_example",
+    "sharingScope": "public_summary"
+  },
+  "demand": {
+    "id": "demand_example_solar_001",
+    "type": "demand",
+    "status": "shared",
+    "title": "Distributed clean-energy access pilot",
+    "summary": "Synthetic example for interoperability testing only.",
+    "geographies": ["KE"],
+    "requestedCapabilities": ["solar deployment", "community training"],
+    "budget": {
+      "currency": "USD",
+      "minimum": 250000,
+      "maximum": 500000
+    },
+    "provenance": {
+      "observedAt": "2026-01-15T12:00:00Z",
+      "evidenceCount": 2
+    }
+  }
+}

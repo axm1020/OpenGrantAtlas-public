@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/axm1020/OpenGrantAtlas-public/schemas/v1/opportunity.schema.json",
+  "title": "OpenGrantAtlas Public Opportunity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "origin", "status", "title", "claims"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^opportunity_[A-Za-z0-9_-]+$" },
+    "type": { "const": "opportunity" },
+    "origin": { "type": "string", "enum": ["published", "generated"] },
+    "status": { "type": "string", "enum": ["hypothesis", "under_review", "open", "closed", "archived"] },
+    "title": { "type": "string", "minLength": 8, "maxLength": 240 },
+    "sourceNeedIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^demand_[A-Za-z0-9_-]+$" } },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "state"],
+        "properties": {
+          "claim": { "type": "string", "enum": ["fit", "eligibility", "funderInterest", "commitment", "impact"] },
+          "state": { "type": "string", "enum": ["unknown", "indicative", "reported", "verified"] },
+          "evidenceRef": { "type": "string", "maxLength": 200 }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "observedAt"],
+      "properties": {
+        "schemaVersion": { "const": "opportunity-v1" },
+        "observedAt": { "type": "string", "format": "date-time" },
+        "source": { "type": "string", "maxLength": 500 }
+      }
+    }
+  }
+}
