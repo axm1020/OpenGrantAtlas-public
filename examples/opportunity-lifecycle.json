@@ -1,0 +1,33 @@
+{
+  "exchange": "OpenGrantAtlas",
+  "model": "public-reference-v1",
+  "lifecycle": [
+    "demand",
+    "opportunity",
+    "coalition",
+    "capital",
+    "commitment",
+    "execution",
+    "impact"
+  ],
+  "opportunity": {
+    "id": "opp_example_001",
+    "origin": "generated",
+    "status": "hypothesis",
+    "title": "Distributed clean-energy access pilot",
+    "sourceNeedIds": ["need_example_001", "need_example_002"],
+    "funderHypotheses": [
+      {
+        "instrument": "grant",
+        "rationale": "Climate and energy transition alignment",
+        "verificationRequired": true
+      }
+    ],
+    "disclaimers": [
+      "This is not an eligibility decision.",
+      "This is not a funding commitment.",
+      "Partner capability is not a capacity reservation.",
+      "Reported impact requires independent verification."
+    ]
+  }
+}
